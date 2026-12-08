@@ -1,6 +1,6 @@
 # dep-executor
 
-A small example of a JSON DSL workflow engine written in Go. It is the companion code to this [blog post](BLOG_POST_URL).
+A small example of a JSON DSL workflow engine written in Go. It is the companion code to this [blog post](https://michaelginalick.dev/posts/dag/).
 
 The engine accepts a JSON file describing a directed acyclic graph of nodes. Each node has a type, a set of params, and a pointer to the next node. The engine validates the graph at startup, then walks it — executing each node, storing its output in a shared context, and advancing to the next node until a terminal node is reached.
 
