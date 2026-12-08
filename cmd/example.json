@@ -1,0 +1,49 @@
+{
+  "name": "todo-pipeline",
+  "startNode": "fetch_todo",
+  "nodes": [
+    {
+      "name": "fetch_todo",
+      "type": "HTTP_CALL",
+      "next": "check_completed",
+      "params": {
+        "url": "https://jsonplaceholder.typicode.com/todos/1",
+        "method": "GET",
+        "timeoutMs": 5000
+      }
+    },
+    {
+      "name": "check_completed",
+      "type": "CONDITION",
+      "next": "report_done",
+      "params": {
+        "expression": "fetch_todo[\"completed\"] == true",
+        "ifTrue": "report_done",
+        "ifFalse": "report_pending",
+        "inputs": ["fetch_todo"]
+      }
+    },
+    {
+      "name": "report_done",
+      "type": "TRANSFORM",
+      "done": true,
+      "params": {
+        "mappings": [
+          { "source_path": "$.fetch_todo.title", "dest_path": "title" },
+          { "source_path": "$.fetch_todo.id",    "dest_path": "id"    }
+        ]
+      }
+    },
+    {
+      "name": "report_pending",
+      "type": "TRANSFORM",
+      "done": true,
+      "params": {
+        "mappings": [
+          { "source_path": "$.fetch_todo.title", "dest_path": "title" },
+          { "source_path": "$.fetch_todo.id",    "dest_path": "id"    }
+        ]
+      }
+    }
+  ]
+}
